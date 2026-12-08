@@ -23,7 +23,7 @@
     a { text-decoration: none; color: inherit; }
     ul, li { list-style: none; }
 
-    /* ===== 导航栏（完全保留原样） ===== */
+    /* ===== 导航栏 ===== */
     .nav-bar {
       width: 100%;
       height: 64px;
@@ -91,75 +91,54 @@
       overflow: hidden;
     }
 
-    /* ===== 上半部分 Banner 背景 ===== */
-    .about-hero {
-      width: 100%;
-      height: 380px;
-      position: relative;
-      background-image: url("Webbanner3.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      display: flex;
-      justify-content: center;
-      align-items: center;
+    /* ===== 动态背景光斑 ===== */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
       overflow: hidden;
     }
 
-    /* 90% 透明度的白色遮罩 */
-    .about-hero::after {
-      content: '';
+    .bg-glow span {
       position: absolute;
-      inset: 0;
-      background: rgba(255, 255, 255, 0.9);
-      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.32;
+      animation: float 11s ease-in-out infinite;
     }
 
-    .about-hero-content {
-      position: relative;
-      z-index: 2;
-      text-align: center;
-      max-width: 800px;
-      padding: 0 24px;
+    .bg-glow span:nth-child(1) {
+      width: 340px; height: 340px;
+      background: #FEC433;
+      top: 10%; left: 6%;
+      animation-delay: 0s;
+      animation-duration: 9s;
     }
 
-    .about-hero-content .org-badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 2px;
-      color: #b89000;
-      background: #fff8e6;
-      border: 1px solid #fde9b0;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+    .bg-glow span:nth-child(2) {
+      width: 280px; height: 280px;
+      background: #ffd97a;
+      top: 50%; right: 8%;
+      animation-delay: -3s;
+      animation-duration: 12s;
     }
 
-    .about-hero-content .org-title {
-      font-size: 42px;
-      font-weight: 600;
-      color: #222222;
-      letter-spacing: 1px;
-      line-height: 1.25;
+    .bg-glow span:nth-child(3) {
+      width: 220px; height: 220px;
+      background: #ffe8b3;
+      bottom: 6%; left: 32%;
+      animation-delay: -6s;
+      animation-duration: 10s;
     }
 
-    .about-hero-content .org-title .accent {
-      background: linear-gradient(90deg, #FEC433, #ffb800);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(26px, -26px) scale(1.06); }
+      66% { transform: translate(-18px, 18px) scale(0.95); }
     }
 
-    .about-hero-content .org-desc {
-      font-size: 16px;
-      color: #777777;
-      line-height: 1.8;
-      margin-top: 16px;
-      letter-spacing: 0.3px;
-    }
-
-    /* ===== 下半部分内容区 ===== */
+    /* ===== 内容区 ===== */
     .content-area {
       width: 1180px;
       margin: 0 auto;
@@ -169,6 +148,52 @@
       align-items: center;
       position: relative;
       z-index: 1;
+    }
+
+    /* ===== 组织介绍区 ===== */
+    .org-hero {
+      text-align: center;
+      max-width: 780px;
+      margin-bottom: 56px;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+    }
+
+    .org-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #b89000;
+      background: #fff8e6;
+      border: 1px solid #fde9b0;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+
+    .org-title {
+      font-size: 42px;
+      font-weight: 600;
+      color: #222222;
+      letter-spacing: 1px;
+      line-height: 1.25;
+    }
+
+    .org-title .accent {
+      background: linear-gradient(90deg, #FEC433, #ffb800);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .org-desc {
+      font-size: 16px;
+      color: #777777;
+      line-height: 1.8;
+      margin-top: 18px;
+      letter-spacing: 0.3px;
     }
 
     /* ===== 三位开发者卡片：左小 中正常 右小 ===== */
@@ -181,7 +206,6 @@
       max-width: 1060px;
     }
 
-    /* 通用卡片样式 */
     .dev-card {
       position: relative;
       border-radius: 16px;
@@ -199,20 +223,17 @@
       flex-direction: column;
     }
 
-    /* 左侧小卡（拾散 - Han） */
     .dev-card.side-left {
       width: 260px;
       animation-delay: 0.35s;
     }
 
-    /* 中间大卡（拾柒） */
     .dev-card.center {
       width: 320px;
       animation-delay: 0.5s;
       z-index: 2;
     }
 
-    /* 右侧小卡（拾忆） */
     .dev-card.side-right {
       width: 260px;
       animation-delay: 0.65s;
@@ -222,13 +243,17 @@
       to { opacity: 1; transform: none; }
     }
 
+    @keyframes fadeUp {
+      to { opacity: 1; transform: none; }
+    }
+
     .dev-card:hover {
       transform: translateY(-8px);
       box-shadow: 0 22px 50px -22px rgba(254, 196, 51, 0.35);
       border-color: #fde9b0;
     }
 
-    /* 头像区域：透明渐变叠加 */
+    /* 头像区域 */
     .dev-avatar-wrap {
       position: relative;
       width: 100%;
@@ -288,7 +313,6 @@
       text-transform: uppercase;
     }
 
-    /* 卡片下半部分简介 */
     .dev-body {
       padding: 16px 20px 20px;
       display: flex;
@@ -332,10 +356,6 @@
       opacity: 0;
       transform: translateY(18px);
       animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.9s forwards;
-    }
-
-    @keyframes fadeUp {
-      to { opacity: 1; transform: none; }
     }
 
     .contact-title {
@@ -443,9 +463,8 @@
       .main-container {
         padding-top: 120px;
       }
-      .about-hero { height: 320px; }
-      .about-hero-content .org-title { font-size: 34px; }
       .content-area { width: 95%; padding-top: 40px; }
+      .org-title { font-size: 34px; }
       .team-grid {
         flex-wrap: wrap;
         gap: 18px;
@@ -478,9 +497,8 @@
       .main-container {
         padding-top: 110px;
       }
-      .about-hero { height: 260px; }
-      .about-hero-content .org-title { font-size: 26px; }
-      .about-hero-content .org-desc { font-size: 14px; }
+      .org-title { font-size: 26px; }
+      .org-desc { font-size: 14px; }
       .team-grid {
         flex-direction: column;
         align-items: center;
@@ -493,12 +511,14 @@
         max-width: 340px;
       }
       .contact-item { min-width: 0; width: 100%; }
+      .bg-glow span { filter: blur(45px); opacity: 0.25; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .contact-area { opacity: 1; transform: none; animation: none; }
+      .org-hero, .contact-area { opacity: 1; transform: none; animation: none; }
       .dev-card { opacity: 1; transform: none; animation: none; }
       .dev-card, .dev-avatar, .contact-item { transition: none; }
+      .bg-glow span { animation: none; }
     }
   </style>
 </head>
@@ -521,21 +541,26 @@
 
   <main class="main-container">
 
-    <!-- 上半部分：Banner 背景 + 90% 白色遮罩 + 组织介绍 -->
-    <section class="about-hero">
-      <div class="about-hero-content">
+    <!-- 动态背景光斑 -->
+    <div class="bg-glow" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="content-area">
+
+      <!-- 组织介绍 -->
+      <section class="org-hero">
         <span class="org-badge">MSAJEY TEAM</span>
         <h1 class="org-title">我们是一支<span class="accent">热爱创造</span>的团队</h1>
         <p class="org-desc">
           Msajey Team 由三位开发者组成，专注于编程猫相关工具、社区应用与实用脚本的打磨。
           我们不追求商业规模，只在乎把每一个想法认真做出来，让社区里的每个人都能用上更顺手的东西。
         </p>
-      </div>
-    </section>
+      </section>
 
-    <!-- 下半部分：开发者卡片 + 联系方式 -->
-    <div class="content-area">
-
+      <!-- 三位开发者卡片：左小(拾散) 中(拾柒) 右小(拾忆) -->
       <section class="team-grid">
 
         <!-- 左侧小卡：拾散 - Han -->
@@ -558,7 +583,7 @@
         <!-- 中间大卡：拾柒 -->
         <article class="dev-card center">
           <div class="dev-avatar-wrap">
-            <img class="dev-avatar" src="https://pickcat.dao3.fun/api/v1/avatars/01a1c52a-2f6b-74c5-9e15-8b74d1d1f110" alt="拾柒头像">
+            <img class="dev-avatar" src="17.png" alt="拾柒头像">
             <div class="dev-info">
               <span class="dev-name">拾柒</span>
               <span class="dev-role">Msajey Team 创始者</span>
@@ -576,7 +601,7 @@
         <!-- 右侧小卡：拾忆 -->
         <article class="dev-card side-right">
           <div class="dev-avatar-wrap">
-            <img class="dev-avatar" src="https://pickcat.dao3.fun/api/v1/avatars/01a1b1c8-9121-758b-830a-1c6236c53ec1" alt="拾忆头像">
+            <img class="dev-avatar" src="11.png" alt="拾忆头像">
             <div class="dev-info">
               <span class="dev-name">拾忆</span>
               <span class="dev-role">团队成员</span>
@@ -597,7 +622,7 @@
         <h2 class="contact-title">联系我们</h2>
         <div class="contact-list">
           <div class="contact-item">
-            <span class="contact-label">拾柒 QQ</span>
+            <span class="contact-label">个人 QQ</span>
             <span class="contact-value">2193064193</span>
           </div>
           <div class="contact-item">

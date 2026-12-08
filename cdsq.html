@@ -16,10 +16,93 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
-  body{background:var(--bg);color:var(--text);font-family:"Geist","Manrope","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  body{
+    background:var(--bg);color:var(--text);
+    font-family:"Geist","Manrope","PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.5;-webkit-font-smoothing:antialiased;
+    position:relative;overflow-x:hidden;
+  }
   a{color:inherit;text-decoration:none}
-  .container{width:min(1200px,calc(100% - 48px));margin:0 auto}
+  .container{width:min(1200px,calc(100% - 48px));margin:0 auto;position:relative;z-index:2}
 
+  /* ===== R星风格动态背景 ===== */
+  .bg-scene{
+    position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(124,156,255,0.06), transparent 60%),
+      radial-gradient(ellipse 70% 50% at 80% 100%, rgba(124,156,255,0.04), transparent 60%);
+  }
+
+  /* 光晕：缓慢漂移 */
+  .bg-scene .glow{
+    position:absolute;border-radius:50%;filter:blur(90px);
+    will-change:transform;
+  }
+  .bg-scene .glow.g1{
+    width:520px;height:520px;background:rgba(124,156,255,0.18);
+    top:-10%;left:-8%;
+    animation:drift1 26s ease-in-out infinite;
+  }
+  .bg-scene .glow.g2{
+    width:460px;height:460px;background:rgba(124,156,255,0.12);
+    bottom:-12%;right:-6%;
+    animation:drift2 32s ease-in-out infinite;
+  }
+  .bg-scene .glow.g3{
+    width:300px;height:300px;background:rgba(180,200,255,0.08);
+    top:45%;left:55%;
+    animation:drift3 22s ease-in-out infinite;
+  }
+
+  @keyframes drift1{
+    0%,100%{transform:translate(0,0) scale(1)}
+    33%{transform:translate(40px,30px) scale(1.08)}
+    66%{transform:translate(-20px,50px) scale(0.96)}
+  }
+  @keyframes drift2{
+    0%,100%{transform:translate(0,0) scale(1)}
+    50%{transform:translate(-50px,-30px) scale(1.1)}
+  }
+  @keyframes drift3{
+    0%,100%{transform:translate(0,0) scale(1);opacity:0.6}
+    50%{transform:translate(30px,-40px) scale(1.15);opacity:1}
+  }
+
+  /* 网格线：低透明度缓慢平移 */
+  .bg-scene .grid{
+    position:absolute;inset:-40px;
+    background-image:
+      linear-gradient(rgba(124,156,255,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(124,156,255,0.05) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 30%, transparent 80%);
+    animation:gridMove 40s linear infinite;
+    opacity:0.7;
+  }
+  @keyframes gridMove{
+    from{transform:translate(0,0)}
+    to{transform:translate(56px,56px)}
+  }
+
+  /* 噪点纹理 */
+  .bg-scene .noise{
+    position:absolute;inset:0;opacity:0.045;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
+  }
+
+  /* 暗角 */
+  .bg-scene .vignette{
+    position:absolute;inset:0;
+    background:radial-gradient(ellipse 90% 80% at 50% 45%, transparent 40%, rgba(0,0,0,0.45) 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .bg-scene .glow, .bg-scene .grid{animation:none}
+  }
+
+  /* ===== 原有样式（保持不动） ===== */
   .heading-1{font-size:60px;line-height:60px;font-weight:600}
   .heading-2{font-size:48px;line-height:48px;font-weight:600}
   .heading-3{font-size:36px;line-height:40px;font-weight:600}
@@ -38,7 +121,7 @@
   .nav a.cta:hover{opacity:.88}
   .nav a.cta:active{transform:scale(.98)}
 
-  .hero{padding:96px 0 80px;text-align:center}
+  .hero{padding:96px 0 80px;text-align:center;position:relative;z-index:2}
   .hero h1{max-width:680px;margin:0 auto;background:linear-gradient(90deg,#FFFFFF,#9B9B9B);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
   .hero p{max-width:680px;margin:24px auto 0;color:var(--text-2);text-wrap:pretty}
   .hero .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:32px}
@@ -52,7 +135,7 @@
   .proof{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-top:40px;color:var(--text-3)}
   .proof span{font-size:14px;line-height:20px}
 
-  section.block{padding:80px 0}
+  section.block{padding:80px 0;position:relative;z-index:2}
   .section-head{max-width:680px;margin-bottom:40px}
   .section-head h2{text-wrap:balance}
   .section-head p{margin-top:16px;color:var(--text-2);text-wrap:pretty}
@@ -75,12 +158,12 @@
   .live-error{display:none;background:var(--surface);border:1px solid #5A2A2A;border-radius:var(--radius-inner);padding:16px 24px;color:var(--text-2);font-size:14px;line-height:20px}
   .live-empty{display:none;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-inner);padding:16px 24px;color:var(--text-2);font-size:14px;line-height:20px}
 
-  .tagline{padding:96px 0;text-align:center}
+  .tagline{padding:96px 0;text-align:center;position:relative;z-index:2}
   .tagline p{max-width:900px;margin:0 auto;text-wrap:balance}
   .word{display:inline-block;opacity:.3;transition:opacity .5s var(--ease)}
   .word.on{opacity:1}
 
-  .final{padding:96px 0 64px;text-align:center}
+  .final{padding:96px 0 64px;text-align:center;position:relative;z-index:2}
   .final h2{max-width:680px;margin:0 auto;text-wrap:balance}
   .final p{max-width:680px;margin:16px auto 0;color:var(--text-2)}
   .download-wrap{margin-top:40px}
@@ -90,7 +173,7 @@
   .btn-download:focus-visible{outline:2px solid #fff;outline-offset:2px}
   .hint{margin-top:12px;font-size:12px;line-height:16px;color:var(--text-3)}
 
-  footer{border-top:1px solid var(--border);padding:32px 0;margin-top:32px}
+  footer{border-top:1px solid var(--border);padding:32px 0;margin-top:32px;position:relative;z-index:2}
   footer .inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--text-3);font-size:14px;line-height:20px}
   footer a{color:var(--text-3);transition:color .3s var(--ease)}
   footer a:hover{color:var(--text)}
@@ -119,10 +202,19 @@
 </head>
 <body>
 
+<!-- R星风格动态背景 -->
+<div class="bg-scene" aria-hidden="true">
+  <div class="glow g1"></div>
+  <div class="glow g2"></div>
+  <div class="glow g3"></div>
+  <div class="grid"></div>
+  <div class="noise"></div>
+  <div class="vignette"></div>
+</div>
+
 <div class="nav-wrap">
   <nav class="nav" aria-label="主导航">
     <a class="brand-link" href="#" aria-label="PICKCAT 首页">
-      <!-- 修改：将图片路径替换为本地同路径下的 pick.png -->
       <img class="brand-logo" src="pick.png" alt="PICKCAT">
     </a>
     <a class="link" href="#features">功能</a>
@@ -231,12 +323,9 @@
 </footer>
 
 <script>
-  // 使用公开 API 获取推荐内容（纯前端方案，无需 PHP）
-  // 如果需要后端代理或自定义逻辑，可参考底部注释中的 PHP 示例。
   const API_BASE = "https://pickcat.dao3.fun/api/v1";
   const REC_URL = `${API_BASE}/topic-recommendations?sort=recommended&limit=20`;
 
-  // 滚动揭示
   const revealEls = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const io = new IntersectionObserver((entries) => {
@@ -249,7 +338,6 @@
     revealEls.forEach((el) => el.classList.add('in'));
   }
 
-  // 大标语逐词激活
   const tagline = document.getElementById('taglineText');
   if (tagline) {
     const words = tagline.textContent.trim().split(/\s+/);
@@ -280,7 +368,6 @@
     const empty = document.getElementById('liveEmpty');
     const err = document.getElementById('liveError');
     try {
-      // 注意：若需代理跨域或后端处理，可以改为请求你自己的 PHP 接口
       const res = await fetch(REC_URL, { headers: { 'Accept': 'application/json' } });
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const data = await res.json();
@@ -310,8 +397,6 @@
     }
   }
   loadLive();
-
-
 </script>
 </body>
 </html>
