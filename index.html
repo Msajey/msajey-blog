@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,7 +23,7 @@
     a { text-decoration: none; color: inherit; }
     ul, li { list-style: none; }
 
-    /* ===== 导航栏 ===== */
+    /* ===== 导航栏（完全保留原样） ===== */
     .nav-bar {
       width: 100%;
       height: 64px;
@@ -87,50 +87,220 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-    }
-
-    /* ===== Banner ===== */
-    .banner-section {
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      margin-top: 20px;
-    }
-
-    .banner-wrapper {
-      width: 940px;
-      height: 360px;
-      border-radius: 4px;
-      overflow: hidden;
       position: relative;
-      background: #eaeef2;
+      overflow: hidden;
     }
 
-    .banner-image {
-      width: 100%;
-      height: 100%;
-      background-image: url("Webbanner2.png");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+    /* ===== 动态背景光斑 ===== */
+    .bg-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bg-glow span {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      animation: float 12s ease-in-out infinite;
+    }
+
+    .bg-glow span:nth-child(1) {
+      width: 320px; height: 320px;
+      background: #FEC433;
+      top: 12%; left: 8%;
+      animation-delay: 0s;
+      animation-duration: 10s;
+    }
+
+    .bg-glow span:nth-child(2) {
+      width: 260px; height: 260px;
+      background: #ffd97a;
+      top: 55%; right: 10%;
+      animation-delay: -3s;
+      animation-duration: 13s;
+    }
+
+    .bg-glow span:nth-child(3) {
+      width: 200px; height: 200px;
+      background: #ffe8b3;
+      bottom: 8%; left: 30%;
+      animation-delay: -6s;
+      animation-duration: 11s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.08); }
+      66% { transform: translate(-20px, 20px) scale(0.94); }
     }
 
     /* ===== 内容区 ===== */
     .content-area {
       width: 1180px;
       margin: 0 auto;
-      padding: 30px 0 60px;
+      padding: 70px 0 60px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      position: relative;
+      z-index: 1;
     }
 
-    .section-title {
-      font-size: 28px;
+    /* ===== 打字机欢迎标题 ===== */
+    .welcome-wrap {
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .welcome-title {
+      font-size: 34px;
       font-weight: 600;
       color: #333333;
-      text-align: center;
-      margin-bottom: 30px;
+      letter-spacing: 1px;
+      min-height: 48px;
+      display: inline-block;
+    }
+
+    .welcome-title .typed {
+      display: inline-block;
+    }
+
+    .welcome-title .cursor {
+      display: inline-block;
+      width: 3px;
+      height: 34px;
+      background-color: #FEC433;
+      margin-left: 4px;
+      vertical-align: middle;
+      animation: blink 0.7s step-end infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .welcome-sub {
+      font-size: 15px;
+      color: #999999;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      margin-top: 12px;
+      opacity: 0;
+      animation: fadeUp 0.5s 1.2s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    /* ===== 卡片网格 ===== */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      width: 100%;
+      max-width: 1000px;
+      margin-top: 44px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid #eeeeee;
+      border-radius: 12px;
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: cardIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .card:nth-child(1) { animation-delay: 1.5s; }
+    .card:nth-child(2) { animation-delay: 1.65s; }
+    .card:nth-child(3) { animation-delay: 1.8s; }
+
+    @keyframes cardIn {
+      to { opacity: 1; transform: none; }
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #FEC433, #ffd97a);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px -16px rgba(0, 0, 0, 0.12);
+      border-color: #f0f0f0;
+    }
+
+    .card:hover::after {
+      transform: scaleX(1);
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      background: #fff8e6;
+      border: 1px solid #fde9b0;
+      color: #d9a400;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card:hover .card-icon {
+      transform: scale(1.08) rotate(-4deg);
+    }
+
+    .card h3 {
+      font-size: 18px;
+      font-weight: 600;
+      color: #222222;
+      letter-spacing: 0.3px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #888888;
+      line-height: 1.7;
+      flex: 1;
+    }
+
+    .card-tag {
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 4px;
+      background: #fff8e6;
+      color: #b89000;
+      border: 1px solid #fde9b0;
+      letter-spacing: 0.5px;
+      margin-top: 4px;
     }
 
     /* ===== 底部 ===== */
@@ -143,11 +313,14 @@
       border-top: 1px solid #eaeef2;
       background-color: #f9f9f9;
       margin-top: 20px;
+      position: relative;
+      z-index: 1;
     }
 
     /* ===== 响应式 ===== */
     @media (max-width: 1220px) {
       .nav-inner, .content-area { width: 940px; }
+      .card-grid { max-width: 100%; }
     }
 
     @media (max-width: 980px) {
@@ -180,8 +353,12 @@
       .main-container {
         padding-top: 120px;
       }
-      .content-area { width: 95%; }
-      .banner-wrapper { width: 95%; height: 280px; }
+      .content-area { width: 95%; padding-top: 50px; }
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .welcome-title { font-size: 28px; min-height: 42px; }
+      .welcome-title .cursor { height: 28px; }
     }
 
     @media (max-width: 600px) {
@@ -203,8 +380,22 @@
       .main-container {
         padding-top: 110px;
       }
-      .banner-wrapper { height: 180px; }
-      .section-title { font-size: 22px; }
+      .welcome-title { font-size: 22px; min-height: 34px; }
+      .welcome-title .cursor { height: 22px; width: 2px; }
+      .card-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .card { padding: 24px 20px; }
+      .bg-glow span { filter: blur(40px); opacity: 0.25; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-sub { opacity: 1; animation: none; }
+      .card { opacity: 1; transform: none; animation: none; }
+      .welcome-title .cursor { animation: none; opacity: 1; }
+      .card, .card-icon, .card::after { transition: none; }
+      .bg-glow span { animation: none; }
     }
   </style>
 </head>
@@ -227,20 +418,85 @@
 
   <main class="main-container">
 
-    <section class="banner-section">
-      <div class="banner-wrapper">
-        <div class="banner-image"></div>
-      </div>
-    </section>
+    <!-- 动态背景光斑 -->
+    <div class="bg-glow" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
 
+    <!-- 内容区 -->
     <div class="content-area">
-      <div class="section-title">欢迎来到 Msajey blog</div>
+
+      <!-- 打字机欢迎标题 -->
+      <div class="welcome-wrap">
+        <h1 class="welcome-title">
+          <span class="typed" id="typedText"></span><span class="cursor"></span>
+        </h1>
+        <p class="welcome-sub">代码、工具与一些有趣的想法</p>
+      </div>
+
+      <!-- 卡片网格 -->
+      <div class="card-grid">
+        <a class="card" href="bcm.html">
+          <div class="card-icon">🐱</div>
+          <h3>编程猫类</h3>
+          <p>与编程猫相关的项目、资源与经验分享，适合对少儿编程感兴趣的朋友。</p>
+          <span class="card-tag">PICKCAT</span>
+        </a>
+
+        <a class="card" href="tools.html">
+          <div class="card-icon">🛠️</div>
+          <h3>实用工具</h3>
+          <p>自建的小工具集合，覆盖日常效率、开发辅助与实用脚本，即开即用。</p>
+          <span class="card-tag">TOOLS</span>
+        </a>
+
+        <a class="card" href="about.html">
+          <div class="card-icon">👤</div>
+          <h3>作者信息</h3>
+          <p>关于 Msajey 的简介、联系方式与项目动态，欢迎交流与合作。</p>
+          <span class="card-tag">ABOUT</span>
+        </a>
+      </div>
     </div>
   </main>
 
   <footer class="footer-simple">
     -//   Msajey   //-
   </footer>
+
+  <script>
+    // ===== 打字机效果（更快） =====
+    (function () {
+      const el = document.getElementById('typedText');
+      if (!el) return;
+
+      const text = '欢迎来到 Msajey blog';
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (reduce) {
+        el.textContent = text;
+        return;
+      }
+
+      let i = 0;
+      const speed = 55; // 每字间隔，比之前更快
+
+      function type() {
+        if (i < text.length) {
+          el.textContent += text.charAt(i);
+          i++;
+          setTimeout(type, speed);
+        }
+      }
+
+      // 页面加载后立即开始，缩短延迟
+      window.addEventListener('load', () => {
+        setTimeout(type, 250);
+      });
+    })();
+  </script>
 
 </body>
 </html>

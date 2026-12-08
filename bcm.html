@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -81,24 +81,10 @@
       align-items: center;
     }
 
-    /* ===== Banner ===== */
+    /* ===== Banner：全宽自适应，不拉伸 ===== */
     .banner-section {
       width: 100%;
-      display: flex;
-      justify-content: center;
-      margin-top: 20px;
-    }
-    .banner-wrapper {
-      width: 940px;
-      height: 360px;
-      border-radius: 4px;
-      overflow: hidden;
-      position: relative;
-      background: #eaeef2;
-    }
-    .banner-image {
-      width: 100%;
-      height: 100%;
+      height: 380px;
       background-image: url('https://cdn-community.codemao.cn/community_frontend/asset/banner_ff8f7.png');
       background-size: cover;
       background-position: center;
@@ -146,6 +132,8 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
       transition: transform 0.2s, box-shadow 0.2s;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
     }
     .work-card:hover {
       transform: translateY(-4px);
@@ -176,11 +164,25 @@
       text-overflow: ellipsis;
     }
 
-    /* ===== 四张作品封面图 ===== */
+    /* ===== 封面图 ===== */
     .cover-1 { background-image: url("webicons.png"); }
     .cover-2 { background-image: url("webicons1.png"); }
     .cover-3 { background-image: url("webicons2.png"); }
     .cover-4 { background-image: url("webicons3.png"); }
+    .cover-5 { background-image: url("webicons6.png"); }
+    .cover-6 { background-image: url("webicons8.png"); }
+    .cover-7 { background-image: url("webicons7.png"); }
+
+    /* ===== 提示文字 ===== */
+    .list-hint {
+      text-align: center;
+      font-size: 14px;
+      color: #aaaaaa;
+      padding-top: 22px;
+      letter-spacing: 0.5px;
+      border-top: 1px dashed #e6e6e6;
+      margin-top: 4px;
+    }
 
     /* ===== 底部 ===== */
     .footer-simple {
@@ -230,7 +232,7 @@
         padding-top: 120px;
       }
       .content-area { width: 95%; }
-      .banner-wrapper { width: 95%; height: 280px; }
+      .banner-section { height: 280px; }
       .work-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -253,7 +255,7 @@
       .main-container {
         padding-top: 110px;
       }
-      .banner-wrapper { height: 180px; }
+      .banner-section { height: 180px; }
       .work-grid { grid-template-columns: 1fr; }
       .section-header .title { font-size: 20px; }
     }
@@ -276,12 +278,8 @@
 
   <main class="main-container">
 
-    <!-- Banner -->
-    <section class="banner-section">
-      <div class="banner-wrapper">
-        <div class="banner-image"></div>
-      </div>
-    </section>
+    <!-- Banner：全宽自适应，不拉伸 -->
+    <section class="banner-section"></section>
 
     <div class="content-area">
       <div class="section-header">
@@ -292,16 +290,16 @@
       </div>
 
       <div class="work-grid">
-        <!-- NemoClient：可点击 -->
-        <a class="work-card" href="https://1827179572.share.123pan.cn/123pan/pz88jv-eNTHh" target="_blank" rel="noopener">
+        <!-- NemoClient：无跳转 -->
+        <div class="work-card">
           <div class="cover cover-1"></div>
           <div class="info">
             <h3>NemoClient</h3>
             <p>更好的点个猫！</p>
           </div>
-        </a>
+        </div>
 
-        <!-- FakePickcat：可点击 -->
+        <!-- FakePickcat：保留跳转 -->
         <a class="work-card" href="https://1827179572.share.123pan.cn/123pan/pz88jv-gjwHh" target="_blank" rel="noopener">
           <div class="cover cover-2"></div>
           <div class="info">
@@ -310,7 +308,7 @@
           </div>
         </a>
 
-        <!-- NewPickcat - Ver1：暂不可点击 -->
+        <!-- NewPickcat - Ver1：无跳转 -->
         <div class="work-card">
           <div class="cover cover-3"></div>
           <div class="info">
@@ -319,7 +317,7 @@
           </div>
         </div>
 
-        <!-- NewPickcat - Ver2：暂不可点击 -->
+        <!-- NewPickcat - Ver2：无跳转 -->
         <div class="work-card">
           <div class="cover cover-4"></div>
           <div class="info">
@@ -327,7 +325,37 @@
             <p>完美修复且更好的Pickcat！</p>
           </div>
         </div>
+
+        <!-- Pickcat for Android：无跳转 -->
+        <div class="work-card">
+          <div class="cover cover-5"></div>
+          <div class="info">
+            <h3>Pickcat for Android</h3>
+            <p>装进口袋的新社区移动端，不是webview套壳！</p>
+          </div>
+        </div>
+
+        <!-- NemoLite：无跳转 -->
+        <div class="work-card">
+          <div class="cover cover-6"></div>
+          <div class="info">
+            <h3>NemoLite</h3>
+            <p>精简版的点个猫5.10.0，适合老设备使用！</p>
+          </div>
+        </div>
+
+        <!-- NemoSpace：无跳转 -->
+        <div class="work-card">
+          <div class="cover cover-7"></div>
+          <div class="info">
+            <h3>NemoSpace</h3>
+            <p>全新重做的点个猫，敬请期待！</p>
+          </div>
+        </div>
       </div>
+
+      <!-- 提示文字 -->
+      <div class="list-hint">请前往QQ交流群获取项目</div>
     </div>
   </main>
 

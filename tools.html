@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -89,27 +89,11 @@
       align-items: center;
     }
 
-    /* ===== Banner ===== */
+    /* ===== Banner：全宽自适应，不拉伸（与编程猫类一致） ===== */
     .banner-section {
       width: 100%;
-      display: flex;
-      justify-content: center;
-      margin-top: 20px;
-    }
-
-    .banner-wrapper {
-      width: 940px;
-      height: 360px;
-      border-radius: 4px;
-      overflow: hidden;
-      position: relative;
-      background: #eaeef2;
-    }
-
-    .banner-image {
-      width: 100%;
-      height: 100%;
-      background-image: url("Webbanner1.png");
+      height: 380px;
+      background-image: url('Webbanner1.png');
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
@@ -160,6 +144,8 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
       transition: transform 0.2s, box-shadow 0.2s;
       cursor: pointer;
+      display: flex;
+      flex-direction: column;
     }
 
     .tool-card:hover {
@@ -195,11 +181,19 @@
       text-overflow: ellipsis;
     }
 
-    /* ===== 工具卡片封面（Webicons4~7） ===== */
+    /* ===== 封面图 ===== */
     .cover-1 { background-image: url("Webicons4.png"); }
-    .cover-2 { background-image: url("Webicons5.png"); }
-    .cover-3 { background-image: url("Webicons6.png"); }
-    .cover-4 { background-image: url("Webicons7.png"); }
+
+    /* ===== 提示文字 ===== */
+    .list-hint {
+      text-align: center;
+      font-size: 14px;
+      color: #aaaaaa;
+      padding-top: 22px;
+      letter-spacing: 0.5px;
+      border-top: 1px dashed #e6e6e6;
+      margin-top: 4px;
+    }
 
     /* ===== 底部 ===== */
     .footer-simple {
@@ -249,7 +243,7 @@
         padding-top: 120px;
       }
       .content-area { width: 95%; }
-      .banner-wrapper { width: 95%; height: 280px; }
+      .banner-section { height: 280px; }
       .tool-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -272,7 +266,7 @@
       .main-container {
         padding-top: 110px;
       }
-      .banner-wrapper { height: 180px; }
+      .banner-section { height: 180px; }
       .tool-grid { grid-template-columns: 1fr; }
       .section-header .title { font-size: 20px; }
     }
@@ -297,11 +291,8 @@
 
   <main class="main-container">
 
-    <section class="banner-section">
-      <div class="banner-wrapper">
-        <div class="banner-image"></div>
-      </div>
-    </section>
+    <!-- Banner：全宽自适应，不拉伸，与编程猫类一致 -->
+    <section class="banner-section"></section>
 
     <div class="content-area">
       <div class="section-header">
@@ -320,16 +311,10 @@
             <p>更好的主题</p>
           </div>
         </a>
-
-        <!-- msbbk launcher：暂不可点击 -->
-        <div class="tool-card">
-          <div class="cover cover-2"></div>
-          <div class="info">
-            <h3>msbbk launcher</h3>
-            <p>模仿步步高家教机S5的桌面，可共存！</p>
-          </div>
-        </div>
       </div>
+
+      <!-- 提示文字 -->
+      <div class="list-hint">其他项目因为妥善保存而丢失，敬请谅解</div>
     </div>
   </main>
 
